@@ -133,6 +133,11 @@
         .pcard-badge { position: absolute; top: 14px; left: 14px; font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; background: var(--accent); color: var(--white); padding: 5px 12px; z-index: 3; font-weight: 700; }
         /* 50% OFF label — deliberately bigger than the standard card badges */
         .pcard .pcard-badge-sale { font-size: 15px; padding: 9px 15px; letter-spacing: 0.11em; }
+        /* LAST CHANCE strip across the top of every jersey card — final stock,
+           this design will not be restocked. */
+        .pcard-banner { position: absolute; top: 0; left: 0; right: 0; z-index: 4; padding: 8px 10px; background: var(--accent); color: var(--white); font-family: 'Space Mono', monospace; font-size: 11px; font-weight: 700; line-height: 1; letter-spacing: 0.24em; text-transform: uppercase; text-align: center; pointer-events: none; }
+        /* Corner badge drops below the strip so the two never overlap */
+        .pcard.has-last-chance .pcard-badge { top: 38px; }
         .pcard-info { padding: 20px 24px; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; background: var(--surface); }
         .pcard-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: 0.03em; text-transform: uppercase; color: var(--white); line-height: 1.1; }
         .pcard-type { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.13em; color: var(--dim); margin-top: 6px; text-transform: lowercase; }
@@ -217,6 +222,8 @@
             }
             /* 50% OFF stays a touch bigger than the standard badge, scaled for the 2-up mobile grid */
             .pcard .pcard-badge-sale { font-size: 10px; padding: 5px 9px; letter-spacing: 0.1em; }
+            .pcard-banner { font-size: 9px; padding: 6px 8px; letter-spacing: 0.2em; }
+            .pcard.has-last-chance .pcard-badge { top: 30px; }
             .nav-links { display: none; }
             .cart-drawer { --cart-drawer-width: 100%; }
             .nav-right-buttons-mobile { display: flex; align-items: center; gap: 1.25rem; order: 2; }
@@ -678,7 +685,13 @@
                 let badgeHtml = '';
                 if (badgeText) { badgeHtml = `<div class="pcard-badge${badgeExtraClass}">${badgeText}</div>`; }
 
+                // LAST CHANCE strip on every jersey: final stock, no restock of this design.
+                const isJersey = jerseyHandles.includes(product.handle);
+                if (isJersey) card.classList.add('has-last-chance');
+                const bannerHtml = isJersey ? '<div class="pcard-banner">Last Chance</div>' : '';
+
                 card.innerHTML = `
+                    ${bannerHtml}
                     ${badgeHtml}
                     <div class="pcard-img">
                         <div class="pcard-img-inner">
