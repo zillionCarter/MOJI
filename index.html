@@ -1377,12 +1377,18 @@
         // Every jersey handle, used for the LAST CHANCE strip on the product cards.
         const jerseyHandles = [...drop001Handles, ...worldCupHandles];
                     // SALE BADGE — empty this list to remove the label again.
-            const saleHandles = [];
-            const SALE_BADGE_LABEL = '50% OFF';
-            // Display prices: jerseys are $25 USD, plus the accessories below.
+            const saleHandles = [
+                'unchained-jersey-mens',
+                'unchained-jersey-womans'
+            ];
+            // Jerseys on sale: $25 now, was $28. The badge percentage and the
+            // crossed-out price are both worked out from these numbers.
+            const SALE_PRICES = {
+                'unchained-jersey-mens': { now: 25, was: 28 },
+                'unchained-jersey-womans': { now: 25, was: 28 }
+            };
+            // Normal, non-sale prices for the accessories.
             const FIXED_PRICES = {
-                'unchained-jersey-mens': 25,
-                'unchained-jersey-womans': 25,
                 'rave-sunglasses': 9,
                 'fuck-house-music-hand-fan': 12
             };
@@ -1526,6 +1532,8 @@
             // price for the accessories, or the Shopify price as-is.
             window.priceMarkup = function(product, amount, currencyCode) {
                 const code = currencyCode || 'USD';
+                const sale = product && SALE_PRICES[product.handle];
+                if (sale) return `<s class="price-was">${window.formatShopifyPrice(sale.was, code)}</s> ${window.formatShopifyPrice(sale.now, code)}`;
                 const fixed = product && FIXED_PRICES[product.handle];
                 if (fixed !== undefined) return window.formatShopifyPrice(fixed, code);
                 return window.formatShopifyPrice(amount, code);
@@ -1814,7 +1822,8 @@
                 let badgeText = '';
                 let badgeExtraClass = '';
                 if (saleHandles.includes(product.handle)) {
-                    badgeText = SALE_BADGE_LABEL;
+                    const sale = SALE_PRICES[product.handle];
+                    badgeText = Math.round((1 - sale.now / sale.was) * 100) + '% OFF';
                     badgeExtraClass = ' pcard-badge-sale';
                 } else if (preOrderHandles.includes(product.handle)) {
                     badgeText = 'PRE ORDER';
