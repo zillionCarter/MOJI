@@ -340,7 +340,9 @@
         .promo-item::before { content:''; width: 4px; height: 4px; background: var(--accent); flex-shrink: 0; }
 
         /* DUAL-BALANCED ENDLESS MARQUEE TICKER SYSTEM */
-        .ticker { background: var(--accent); padding: 12px 0; overflow: hidden; position: relative; }
+        /* Lightened from the dark site accent so the black ticker text stays
+           legible (~5.9:1 contrast) instead of ~1.9:1. */
+        .ticker { background: #ff3b30; padding: 12px 0; overflow: hidden; position: relative; }
         .ticker-inner { display: flex; white-space: nowrap; animation: ticker-run 16s linear infinite; position: relative; z-index: 1; width: max-content; }
         .ticker-item { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-style: italic; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: #000000; padding: 0 20px; }
         .ticker-dot { color: rgba(10,8,6,0.32); }
