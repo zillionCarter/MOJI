@@ -342,7 +342,7 @@
         /* DUAL-BALANCED ENDLESS MARQUEE TICKER SYSTEM */
         .ticker { background: var(--accent); padding: 12px 0; overflow: hidden; position: relative; }
         .ticker-inner { display: flex; white-space: nowrap; animation: ticker-run 16s linear infinite; position: relative; z-index: 1; width: max-content; }
-        .ticker-item { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-style: italic; font-size: 20px; letter-spacing: 0.13em; text-transform: uppercase; color: #ffffff; padding: 0 26px; }
+        .ticker-item { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; font-style: italic; font-size: 14px; letter-spacing: 0.16em; text-transform: uppercase; color: #000000; padding: 0 20px; }
         .ticker-dot { color: rgba(10,8,6,0.32); }
         @keyframes ticker-run { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
@@ -905,7 +905,7 @@
 
             /* Red ticker: slightly smaller type and a thinner bar on mobile. */
             .ticker { padding: 8px 0; }
-            .ticker-item { font-size: 17px; padding: 0 18px; }
+            .ticker-item { font-size: 12px; padding: 0 14px; }
             
             .hero-buttons-container {
                 display: flex !important;
@@ -1376,23 +1376,16 @@
         ];
         // Every jersey handle, used for the LAST CHANCE strip on the product cards.
         const jerseyHandles = [...drop001Handles, ...worldCupHandles];
-        // SALE BADGE — 50% off jerseys. Empty this list to remove the label again.
-        const saleHandles = [
-            'unchained-jersey-mens',
-            'unchained-jersey-womans'
-        ];
-        const SALE_BADGE_LABEL = '50% OFF';
-        // SALE PRICE shown on those jerseys: 14 instead of 28. Display-only --
-        // set the real Shopify price to 14 too, or checkout will still charge 28.
-        const SALE_PRICES = {
-            'unchained-jersey-mens': { now: 14, was: 28 },
-            'unchained-jersey-womans': { now: 14, was: 28 }
-        };
-        // Normal, non-sale prices for the accessories.
-        const FIXED_PRICES = {
-            'rave-sunglasses': 9,
-            'fuck-house-music-hand-fan': 12
-        };
+                    // SALE BADGE — empty this list to remove the label again.
+            const saleHandles = [];
+            const SALE_BADGE_LABEL = '50% OFF';
+            // Display prices: jerseys are $25 USD, plus the accessories below.
+            const FIXED_PRICES = {
+                'unchained-jersey-mens': 25,
+                'unchained-jersey-womans': 25,
+                'rave-sunglasses': 9,
+                'fuck-house-music-hand-fan': 12
+            };
         const productHandles = [
             'all-in-bundle-mens',
             'all-in-bundle-womans',
@@ -1533,8 +1526,6 @@
             // price for the accessories, or the Shopify price as-is.
             window.priceMarkup = function(product, amount, currencyCode) {
                 const code = currencyCode || 'USD';
-                const sale = product && SALE_PRICES[product.handle];
-                if (sale) return `<s class="price-was">${window.formatShopifyPrice(sale.was, code)}</s> ${window.formatShopifyPrice(sale.now, code)}`;
                 const fixed = product && FIXED_PRICES[product.handle];
                 if (fixed !== undefined) return window.formatShopifyPrice(fixed, code);
                 return window.formatShopifyPrice(amount, code);
