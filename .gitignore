@@ -7,6 +7,9 @@
 # Claude Code local config
 .claude/
 
+# Chat attachments
+.cloud-attachments/
+
 # Node / Wrangler
 node_modules/
 .wrangler/

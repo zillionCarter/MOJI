@@ -6,6 +6,7 @@ node_modules
 .netlify
 .wrangler
 .freebuff
+.cloud-attachments
 __pycache__
 *.py
 wrangler.jsonc
