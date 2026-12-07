@@ -863,6 +863,31 @@ img, gif {
     background: linear-gradient(145deg, #0d0d0d, #1c1c1c);
 }
 
+/* --- Sold-out strip: sits above the flyer so it never covers the artwork --- */
+.event-sold-badge {
+    position: relative;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: clamp(7px, 0.65vw, 10px) 10px;
+    background: #ffd400;
+    color: #000;
+    font-size: clamp(0.62rem, 0.52rem + 0.35vw, 0.82rem);
+    font-weight: 900;
+    letter-spacing: 1.6px;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.event-sold-badge .event-sold-text {
+    position: relative;
+    z-index: 1;
+}
+
 /* --- Floating date badge --- */
 .event-date-badge {
     position: absolute;

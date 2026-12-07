@@ -426,6 +426,32 @@ if (path.includes('label')) {
                 };
                 const imageUrl = LOCAL_POSTERS[title.trim().toLowerCase()] || (row[4] ? row[4].trim() : '');
 
+
+
+                // Sold-out banners. Percentages live here (not in the sheet) so a
+
+                // new number is a one-line edit; each entry matches part of a title.
+
+                const SOLD_PERCENT = [
+
+                    ['lil texas', 80],
+
+                    ['badgrub', 70],
+
+                    ['nye', 50]
+
+                ];
+
+                const soldMatch = isPast ? null : SOLD_PERCENT.find(([needle]) => title.toLowerCase().includes(needle));
+
+                const soldPercent = soldMatch ? soldMatch[1] : null;
+
+                const soldBannerHtml = soldPercent
+
+                    ? `<div class="event-sold-badge" role="img" aria-label="${soldPercent}% sold out"><span class="event-sold-text">${soldPercent}% Sold Out</span></div>`
+
+                    : '';
+
                 // Genres line under the location. Comes from an optional 7th sheet column
                 // ("Genres"); Terminus nights fall back to the defaults below so they show
                 // without touching the sheet.
@@ -509,6 +535,8 @@ if (path.includes('label')) {
 
                 <div class="card event-card">
 
+                    ${soldBannerHtml}
+
                     <a class="event-media${imageUrl ? '' : ' event-media--empty'}" href="${esc(safeUrl(link))}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
 
                         ${mediaInner}
@@ -545,7 +573,21 @@ if (path.includes('label')) {
 
             if (upcoming) {
 
-                upcoming.innerHTML = siteData.events
+                // NYE is the headline night, so it sits first in the grid whatever
+
+                // its date in the sheet; everything else keeps the sheet order.
+
+                const isNye = r => /\bnye\b|new year/i.test(r[0] || '');
+
+                const upcomingRows = siteData.events
+
+                    .filter(r => r[5]?.trim().toLowerCase() === 'upcoming')
+
+                    .sort((a, b) => (isNye(b) ? 1 : 0) - (isNye(a) ? 1 : 0));
+
+
+
+                upcoming.innerHTML = upcomingRows
 
                     .filter(r => r[5]?.trim().toLowerCase() === 'upcoming')
 
